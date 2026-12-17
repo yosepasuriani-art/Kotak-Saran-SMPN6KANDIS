@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaporSiswa - SMP NEGERI 6 KANDIS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .banking-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      border-bottom-left-radius: 2rem;
+      border-bottom-right-radius: 2rem;
+    }
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- CONTAINER UTAMA (MOBILE BANKING FRAME DI LAYAR BESAR) -->
+  <div id="app-shell" class="w-full max-w-md mx-auto bg-slate-50 min-h-screen relative pb-24 shadow-2xl overflow-x-hidden">
+
+    <!-- ======================== TAB 1: BERANDA SISWA ======================== -->
+    <section id="view-home">
+      <!-- Header Melengkung Ala M-Banking -->
+      <div class="banking-header text-white px-5 pt-7 pb-16 relative">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <p class="text-blue-200 text-xs font-medium tracking-wide uppercase">Sistem Pengaduan Sekolah</p>
+            <h1 class="text-lg font-extrabold tracking-tight leading-snug">SMP NEGERI 6 KANDIS</h1>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20">
+            <i class="fa-solid fa-shield-heart text-xl text-white"></i>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-blue-100 bg-white/10 px-3 py-2 rounded-xl border border-white/10">
+          <i class="fa-solid fa-lock text-emerald-300"></i>
+          <span>Identitas Anda aman & tersedia opsi <b>Anonim</b>.</span>
+        </div>
+      </div>
+
+      <!-- Floating Card Ringkasan -->
+      <div class="px-4 -mt-10 relative z-10">
+        <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-slate-500">Saluran Layanan Aktif</span>
+            <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+              <i class="fa-solid fa-circle text-[7px] mr-1 align-middle"></i> Online
+            </span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-slate-50 rounded-xl p-2">
+              <i class="fa-solid fa-user-tie text-blue-700 text-sm mb-1"></i>
+              <p class="text-[10px] font-semibold text-slate-600 leading-tight">Kepala Sekolah</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2">
+              <i class="fa-solid fa-hands-holding-child text-rose-600 text-sm mb-1"></i>
+              <p class="text-[10px] font-semibold text-slate-600 leading-tight">Guru BK</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2">
+              <i class="fa-solid fa-users-gear text-amber-600 text-sm mb-1"></i>
+              <p class="text-[10px] font-semibold text-slate-600 leading-tight">Kesiswaan</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2">
+              <i class="fa-solid fa-chalkboard-user text-emerald-600 text-sm mb-1"></i>
+              <p class="text-[10px] font-semibold text-slate-600 leading-tight">Wali Kelas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Utama: Grid 6 Card Pengaduan -->
+      <div class="px-4 mt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-slate-800">Pilih Kategori Pengaduan</h2>
+          <span class="text-[11px] text-slate-400 font-medium">6 Layanan</span>
+        </div>
+
+        <div id="grid-categories" class="grid grid-cols-2 gap-3.5">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Banner Kontak Darurat Ruang BK -->
+      <div class="px-4 mt-6">
+        <div class="bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200/70 rounded-2xl p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <div>
+            <h3 class="text-xs font-extrabold text-rose-900">Butuh Bantuan Segera?</h3>
+            <p class="text-[11px] text-rose-800/90 mt-0.5 leading-relaxed">
+              Untuk kasus darurat atau perundungan yang sedang berlangsung, segera temui guru pendamping di <b>Ruang BK SMP NEGERI 6 KANDIS</b>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: CEK STATUS TIKET ======================== -->
+    <section id="view-track" class="hidden">
+      <div class="banking-header text-white px-5 pt-7 pb-10">
+        <h1 class="text-lg font-extrabold">Cek Status Tiket</h1>
+        <p class="text-xs text-blue-100 mt-1">Masukkan nomor tiket untuk melihat progres & balasan.</p>
+      </div>
+
+      <div class="px-4 -mt-5">
+        <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+          <label class="text-xs font-bold text-slate-700 block mb-2">Nomor Tiket Pengaduan</label>
+          <div class="flex gap-2">
+            <input id="track-input" type="text" placeholder="Contoh: PGD-2026-001"
+              class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <button onclick="cekTiket()" id="btn-cek-tiket"
+              class="bg-blue-700 hover:bg-blue-800 text-white px-4 rounded-xl text-sm font-bold transition">
+              Cari
+            </button>
+          </div>
+        </div>
+
+        <div id="track-result" class="mt-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: DASHBOARD ADMIN ======================== -->
+    <section id="view-admin" class="hidden">
+      <div class="banking-header text-white px-5 pt-7 pb-10">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-blue-200 font-medium">Dashboard Admin</p>
+            <h1 class="text-base font-extrabold">SMP NEGERI 6 KANDIS</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] bg-white/15 px-2.5 py-1 rounded-lg font-semibold border border-white/20">
+              <i class="fa-solid fa-user-shield mr-1"></i>Superadmin
+            </span>
+            <button onclick="logoutAdmin()" class="w-8 h-8 rounded-lg bg-rose-500 hover:bg-rose-600 flex items-center justify-center text-white" title="Logout">
+              <i class="fa-solid fa-right-from-bracket text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 -mt-6">
+        <!-- Statistik -->
+        <div class="grid grid-cols-4 gap-2 mb-4">
+          <div class="bg-white rounded-xl p-2.5 text-center card-shadow">
+            <p class="text-lg font-extrabold text-slate-800" id="stat-total">0</p>
+            <p class="text-[10px] font-semibold text-slate-500">Total</p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 text-center card-shadow">
+            <p class="text-lg font-extrabold text-amber-600" id="stat-menunggu">0</p>
+            <p class="text-[10px] font-semibold text-slate-500">Menunggu</p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 text-center card-shadow">
+            <p class="text-lg font-extrabold text-blue-600" id="stat-diproses">0</p>
+            <p class="text-[10px] font-semibold text-slate-500">Diproses</p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 text-center card-shadow">
+            <p class="text-lg font-extrabold text-emerald-600" id="stat-selesai">0</p>
+            <p class="text-[10px] font-semibold text-slate-500">Selesai</p>
+          </div>
+        </div>
+
+        <!-- Filter & Aksi -->
+        <div class="bg-white rounded-2xl p-3.5 card-shadow mb-4 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="filter-tujuan" onchange="renderAdminList()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium">
+              <option value="">Semua Tujuan</option>
+              <option value="Kepala Sekolah">Kepala Sekolah</option>
+              <option value="Guru BK">Guru BK</option>
+              <option value="Kesiswaan">Kesiswaan</option>
+              <option value="Wali Kelas">Wali Kelas</option>
+            </select>
+            <select id="filter-status" onchange="renderAdminList()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium">
+              <option value="">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="fetchAdminData()" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white py-2 rounded-xl text-xs font-bold">
+              <i class="fa-solid fa-rotate mr-1"></i> Refresh Data
+            </button>
+            <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold">
+              <i class="fa-solid fa-file-csv mr-1"></i> CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Pengaduan -->
+        <div id="admin-list" class="space-y-3 pb-4">
+          <div class="text-center text-xs text-slate-400 py-8">Belum ada data atau sedang memuat...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== BOTTOM NAVIGATION BAR ======================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-6 py-2.5 flex items-center justify-around z-30">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-1 text-blue-700">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[10px] font-bold">Beranda</span>
+      </button>
+      <button onclick="switchTab('track')" id="nav-track" class="flex flex-col items-center gap-1 text-slate-400">
+        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+        <span class="text-[10px] font-bold">Cek Tiket</span>
+      </button>
+      <button onclick="bukaAdminTab()" id="nav-admin" class="flex flex-col items-center gap-1 text-slate-400">
+        <i class="fa-solid fa-user-shield text-lg"></i>
+        <span class="text-[10px] font-bold">Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ======================== MODAL FORM PENGADUAN ======================== -->
+  <div id="modal-form" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-[11px] font-bold text-blue-600 uppercase tracking-wide">Formulir Pengaduan</p>
+          <h2 id="form-category-title" class="text-base font-extrabold text-slate-900">Kategori</h2>
+        </div>
+        <button onclick="closeModal('modal-form')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="form-pengaduan" onsubmit="submitPengaduan(event)" class="space-y-3.5">
+        <input type="hidden" id="input-kategori" />
+
+        <!-- Toggle Anonim -->
+        <label class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer">
+          <div>
+            <p class="text-xs font-bold text-slate-800">Kirim sebagai Anonim</p>
+            <p class="text-[10px] text-slate-500">Nama Anda tidak akan ditampilkan</p>
+          </div>
+          <input type="checkbox" id="input-anonim" onchange="toggleAnonim()" class="w-4 h-4 accent-blue-700" />
+        </label>
+
+        <div id="wrapper-identitas" class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Pelapor</label>
+            <input type="text" id="input-nama" placeholder="Nama lengkap" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Kelas</label>
+            <input type="text" id="input-kelas" placeholder="Cth: VIII-A" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-700 block mb-1">Tujuan Pengaduan <span class="text-rose-500">*</span></label>
+          <select id="input-tujuan" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="">-- Pilih Penerima Laporan --</option>
+            <option value="Kepala Sekolah">Kepala Sekolah</option>
+            <option value="Guru BK">Guru BK</option>
+            <option value="Kesiswaan">Kesiswaan</option>
+            <option value="Wali Kelas">Wali Kelas</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-700 block mb-1">Judul Singkat <span class="text-rose-500">*</span></label>
+          <input type="text" id="input-judul" required placeholder="Contoh: Keran air toilet rusak" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-700 block mb-1">Isi Laporan / Kronologi <span class="text-rose-500">*</span></label>
+          <textarea id="input-isi" rows="4" required placeholder="Ceritakan kejadian dengan jelas..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+        </div>
+
+        <button type="submit" id="btn-submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white py-3 rounded-xl text-sm font-bold shadow-lg shadow-blue-700/25 transition">
+          <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Pengaduan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL STRUK SUKSES + BALASAN EDUKASI ======================== -->
+  <div id="modal-receipt" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto no-scrollbar">
+      <div class="text-center mb-4">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2.5">
+          <i class="fa-solid fa-circle-check text-3xl"></i>
+        </div>
+        <h2 class="text-base font-extrabold text-slate-900">Pengaduan Berhasil Terkirim</h2>
+        <p class="text-xs text-slate-500">SMP NEGERI 6 KANDIS</p>
+      </div>
+
+      <!-- Ringkasan Struk -->
+      <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-3.5 text-xs space-y-2 mb-4">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Nomor Tiket</span>
+          <span id="rcp-tiket" class="font-extrabold text-blue-700">PGD-2026-001</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Kategori</span>
+          <span id="rcp-kategori" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Tujuan</span>
+          <span id="rcp-tujuan" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Tanggal</span>
+          <span id="rcp-tanggal" class="font-medium text-slate-700">-</span>
+        </div>
+      </div>
+
+      <!-- Kartu Balasan Edukasi Otomatis -->
+      <div id="rcp-edu-box" class="rounded-2xl p-4 border mb-4">
+        <p id="rcp-edu-badge" class="text-[10px] font-extrabold uppercase tracking-wider mb-1"></p>
+        <h3 id="rcp-edu-title" class="text-sm font-extrabold mb-2"></h3>
+        <ul id="rcp-edu-list" class="text-xs space-y-1.5 list-disc pl-4 leading-relaxed"></ul>
+      </div>
+
+      <button onclick="closeModal('modal-receipt')" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl text-sm font-bold">
+        Selesai & Kembali
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL LOGIN ADMIN ======================== -->
+  <div id="modal-login" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-extrabold text-slate-900">Login Admin</h2>
+        <button onclick="closeModal('modal-login')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="prosesLoginAdmin(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Username</label>
+          <input type="text" id="login-user" required placeholder="Masukkan username" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Password</label>
+          <input type="password" id="login-pass" required placeholder="Masukkan password" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Username atau password tidak sesuai.</p>
+        <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-xl text-sm font-bold">
+          Masuk Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== SCRIPT UTAMA ======================== -->
+  <script>
+    // >>> GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) DARI GOOGLE APPS SCRIPT ANDA <<<
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySDORayeg-4UEY7x5EfVixgQnvWFLriLe7wHmfynAoZ-Z4AzwqQEhSaJe4FYHpKVUt/exec';
+
+    const CATEGORIES = [
+      { id: 'Bullying & Kekerasan', desc: 'Perundungan & fisik', icon: 'fa-shield-halved', bg: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-100' },
+      { id: 'Fasilitas & Sarana', desc: 'Kerusakan sekolah', icon: 'fa-building', bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-100' },
+      { id: 'Akademik & Nilai', desc: 'Pelajaran & ujian', icon: 'fa-graduation-cap', bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-100' },
+      { id: 'Kedisiplinan & Tata Tertib', desc: 'Aturan & ketertiban', icon: 'fa-clock', bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-100' },
+      { id: 'Kebersihan & Lingkungan', desc: 'Sampah & sanitasi', icon: 'fa-leaf', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-100' },
+      { id: 'Lainnya / Saran', desc: 'Aspirasi & masukan', icon: 'fa-comments', bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-100' }
+    ];
+
+    const FALLBACK_EDUKASI = {
+      'Bullying & Kekerasan': {
+        judul: 'Kamu Tidak Sendiri & Berani Melapor Adalah Kekuatan',
+        poin: [
+          'Terima kasih telah berani bersuara. Tidak ada satu pun siswa yang pantas mengalami perundungan atau kekerasan dalam bentuk apa pun.',
+          'Jika situasi terasa mengancam, segera menjauh dari lokasi dan cari bantuan orang dewasa terpercaya di sekolah.',
+          'SMP NEGERI 6 KANDIS menerapkan komitmen Zero Tolerance terhadap bullying serta menjaga kerahasiaan identitas pelapor.',
+          'Untuk pendampingan segera, silakan kunjungi Ruang BK SMP NEGERI 6 KANDIS pada jam sekolah.'
+        ]
+      }
+    };
+
+    let adminDataCache = [];
+    let isAdminLoggedIn = false;
+
+    // Render 6 Card Kategori
+    function renderCategories() {
+      const container = document.getElementById('grid-categories');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="openForm('${cat.id}')"
+          class="bg-white rounded-2xl p-4 card-shadow border ${cat.border} text-left hover:-translate-y-0.5 active:scale-95 transition">
+          <div class="w-11 h-11 rounded-xl ${cat.bg} ${cat.text} flex items-center justify-center mb-3">
+            <i class="fa-solid ${cat.icon} text-lg"></i>
+          </div>
+          <h3 class="text-xs font-extrabold text-slate-800 leading-snug">${cat.id}</h3>
+          <p class="text-[10px] text-slate-500 mt-0.5">${cat.desc}</p>
+        </button>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      ['home', 'track', 'admin'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById('nav-' + t);
+        nav.classList.toggle('text-blue-700', t === tab);
+        nav.classList.toggle('text-slate-400', t !== tab);
+      });
+    }
+
+    function openForm(kategori) {
+      document.getElementById('input-kategori').value = kategori;
+      document.getElementById('form-category-title').innerText = kategori;
+      document.getElementById('form-pengaduan').reset();
+      document.getElementById('input-kategori').value = kategori;
+      toggleAnonim();
+      document.getElementById('modal-form').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleAnonim() {
+      const anonim = document.getElementById('input-anonim').checked;
+      const inputNama = document.getElementById('input-nama');
+      inputNama.disabled = anonim;
+      inputNama.value = anonim ? 'Anonim' : '';
+      inputNama.required = !anonim;
+    }
+
+    // Kirim Pengaduan ke Google Spreadsheet
+    async function submitPengaduan(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Mengirim...';
+
+      const payload = {
+        Kategori: document.getElementById('input-kategori').value,
+        Anonim: document.getElementById('input-anonim').checked,
+        Nama_Pelapor: document.getElementById('input-nama').value,
+        Kelas: document.getElementById('input-kelas').value,
+        Tujuan_Penerima: document.getElementById('input-tujuan').value,
+        Judul: document.getElementById('input-judul').value,
+        Isi_Laporan: document.getElementById('input-isi').value
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          closeModal('modal-form');
+          showReceipt(data, payload);
+        } else {
+          alert('Gagal mengirim: ' + (data.message || 'Terjadi kesalahan.'));
+        }
+      } catch (err) {
+        alert('Tidak dapat terhubung ke Spreadsheet. Pastikan SCRIPT_URL sudah benar dan di-deploy sebagai "Siapa saja".');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Pengaduan';
+      }
+    }
+
+    // Tampilkan Struk + Balasan Edukasi Otomatis
+    function showReceipt(res, payload) {
+      document.getElementById('rcp-tiket').innerText = res.no_tiket || '-';
+      document.getElementById('rcp-kategori').innerText = payload.Kategori;
+      document.getElementById('rcp-tujuan').innerText = payload.Tujuan_Penerima;
+      document.getElementById('rcp-tanggal').innerText = res.tanggal || new Date().toLocaleString('id-ID');
+
+      const isBully = payload.Kategori === 'Bullying & Kekerasan';
+      const edu = res.edukasi || FALLBACK_EDUKASI[payload.Kategori] || {
+        judul: 'Terima Kasih Telah Melapor',
+        poin: ['Laporan Anda telah kami terima dan akan segera ditindaklanjuti oleh tim terkait di SMP NEGERI 6 KANDIS.']
+      };
+
+      const eduBox = document.getElementById('rcp-edu-box');
+      const eduBadge = document.getElementById('rcp-edu-badge');
+      const eduTitle = document.getElementById('rcp-edu-title');
+      const eduList = document.getElementById('rcp-edu-list');
+
+      eduBox.className = isBully
+        ? 'rounded-2xl p-4 border mb-4 bg-rose-50 border-rose-200 text-rose-900'
+        : 'rounded-2xl p-4 border mb-4 bg-blue-50 border-blue-200 text-blue-900';
+      eduBadge.innerText = isBully ? 'Balasan Edukasi Otomatis - Bullying & Kekerasan' : 'Balasan Edukasi Otomatis';
+      eduTitle.innerText = edu.judul;
+      eduList.innerHTML = (edu.poin || []).map(p => `<li>${p}</li>`).join('');
+
+      document.getElementById('modal-receipt').classList.remove('hidden');
+    }
+
+    // Cek Status Tiket dari Spreadsheet
+    async function cekTiket() {
+      const tiket = document.getElementById('track-input').value.trim().toUpperCase();
+      const resultBox = document.getElementById('track-result');
+      if (!tiket) return;
+
+      resultBox.innerHTML = '<div class="text-center text-xs text-slate-500 py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Mencari tiket...</div>';
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=check&tiket=${encodeURIComponent(tiket)}`);
+        const json = await res.json();
+        if (json.status !== 'success') {
+          resultBox.innerHTML = `<div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-4 text-xs font-semibold text-center">${json.message}</div>`;
+          return;
+        }
+        const d = json.data;
+        const badge = d.Status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : d.Status === 'Diproses' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700';
+        resultBox.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-blue-700">${d.No_Tiket}</span>
+              <span class="px-2.5 py-0.5 rounded-full font-bold text-[10px] ${badge}">${d.Status}</span>
+            </div>
+            <p class="font-bold text-slate-800">${d.Judul}</p>
+            <p class="text-slate-500">Kategori: <b>${d.Kategori}</b> • Tujuan: <b>${d.Tujuan_Penerima}</b></p>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Tanggapan Admin</p>
+              <p class="text-slate-700">${d.Tanggapan_Admin || 'Belum ada tanggapan dari admin.'}</p>
+            </div>
+          </div>`;
+      } catch (err) {
+        resultBox.innerHTML = '<div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-4 text-xs font-semibold text-center">Gagal terhubung ke Spreadsheet.</div>';
+      }
+    }
+
+    // Admin Login & Logout
+    function bukaAdminTab() {
+      if (isAdminLoggedIn) {
+        switchTab('admin');
+        fetchAdminData();
+      } else {
+        document.getElementById('login-error').classList.add('hidden');
+        document.getElementById('modal-login').classList.remove('hidden');
+      }
+    }
+
+    function prosesLoginAdmin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      if (u === 'Superadmin' && p === 'superadmin') {
+        isAdminLoggedIn = true;
+        closeModal('modal-login');
+        switchTab('admin');
+        fetchAdminData();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      switchTab('home');
+    }
+
+    // Ambil Semua Data dari Spreadsheet untuk Admin
+    async function fetchAdminData() {
+      const listEl = document.getElementById('admin-list');
+      listEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-8"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Memuat data Spreadsheet...</div>';
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=list`);
+        const json = await res.json();
+        adminDataCache = (json.status === 'success' && Array.isArray(json.data)) ? json.data : [];
+        renderAdminList();
+      } catch (err) {
+        listEl.innerHTML = '<div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-4 text-xs font-semibold text-center">Gagal memuat data. Periksa SCRIPT_URL Anda.</div>';
+      }
+    }
+
+    function renderAdminList() {
+      const fTujuan = document.getElementById('filter-tujuan').value;
+      const fStatus = document.getElementById('filter-status').value;
+
+      document.getElementById('stat-total').innerText = adminDataCache.length;
+      document.getElementById('stat-menunggu').innerText = adminDataCache.filter(d => d.Status === 'Menunggu').length;
+      document.getElementById('stat-diproses').innerText = adminDataCache.filter(d => d.Status === 'Diproses').length;
+      document.getElementById('stat-selesai').innerText = adminDataCache.filter(d => d.Status === 'Selesai').length;
+
+      const filtered = adminDataCache.filter(d => {
+        if (fTujuan && d.Tujuan_Penerima !== fTujuan) return false;
+        if (fStatus && d.Status !== fStatus) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('admin-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="text-center text-xs text-slate-400 py-8">Tidak ada pengaduan yang sesuai filter.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((d, idx) => `
+        <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-100 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-blue-700">${d.No_Tiket}</span>
+            <span class="text-[10px] text-slate-400">${d.Tanggal || ''}</span>
+          </div>
+          <p class="font-bold text-slate-900">${d.Judul}</p>
+          <p class="text-slate-600 leading-relaxed">${d.Isi_Laporan}</p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${d.Nama_Pelapor} (${d.Kelas})</span>
+            <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md">${d.Kategori}</span>
+            <span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md">Ke: ${d.Tujuan_Penerima}</span>
+          </div>
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <select id="adm-status-${idx}" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+              <option value="Menunggu" ${d.Status === 'Menunggu' ? 'selected' : ''}>Menunggu</option>
+              <option value="Diproses" ${d.Status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+              <option value="Selesai" ${d.Status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+            <textarea id="adm-reply-${idx}" rows="2" placeholder="Tulis tanggapan admin..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">${d.Tanggapan_Admin || ''}</textarea>
+            <button onclick="updateLaporan('${d.No_Tiket}', ${idx})" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold">
+              Simpan Perubahan ke Spreadsheet
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateLaporan(noTiket, idx) {
+      const status = document.getElementById(`adm-status-${idx}`).value;
+      const tanggapan = document.getElementById(`adm-reply-${idx}`).value;
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'update',
+            No_Tiket: noTiket,
+            Status: status,
+            Tanggapan_Admin: tanggapan
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          alert(`Tiket ${noTiket} berhasil diperbarui!`);
+          fetchAdminData();
+        } else {
+          alert('Gagal memperbarui: ' + json.message);
+        }
+      } catch (err) {
+        alert('Gagal terhubung ke Spreadsheet.');
+      }
+    }
+
+    function exportCSV() {
+      if (!adminDataCache.length) return;
+      const headers = ['No_Tiket', 'Tanggal', 'Nama_Pelapor', 'Kelas', 'Anonim', 'Kategori', 'Tujuan_Penerima', 'Judul', 'Isi_Laporan', 'Status', 'Tanggapan_Admin'];
+      const rows = [headers.join(',')];
+      adminDataCache.forEach(d => {
+        rows.push(headers.map(h => `"${String(d[h] || '').replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Laporan_SMP_NEGERI_6_KANDIS.csv';
+      a.click();
+    }
+
+    renderCategories();
+  </script>
+</body>
+</html>
